@@ -1,0 +1,10 @@
+{
+  "name": "BeatCraft - Interactive Drum Learning & Audio Timing Analyzer",
+  "description": "Master drumming with real-time microphone audio hit detection, timing precision analysis, rudiments, interactive sheet music visualizer, metronome, and practice tracking.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

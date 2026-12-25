@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DrumSense Side Panel</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-mode="sidepanel">
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="logo-box">
+            <img src="icons/icon48.png" alt="DrumSense" />
+          </div>
+          <div>
+            <div class="brand-name">DrumSense</div>
+            <div class="brand-sub">Side Panel • Drum Along</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-sidepanel" class="icon-btn" hidden>Side Panel</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="card-title-row">
+          <span class="card-title">Live Mic Detection</span>
+          <button id="btn-mic-toggle" class="btn btn-primary" type="button">Start Mic</button>
+        </div>
+        <div class="detected-banner">
+          <span id="detected-part" class="detected-part">Waiting for hit...</span>
+          <span id="detected-meta" class="detected-meta">2048-pt FFT</span>
+        </div>
+        <div class="vu-track"><div id="vu-fill" class="vu-fill"></div></div>
+        <div class="mic-controls">
+          <label class="toggle-label">
+            <input id="chk-sound-replace" type="checkbox" />
+            Sound Replace
+          </label>
+          <label class="toggle-label">
+            Sens
+            <input id="rng-sens" type="range" min="15" max="100" value="75" style="width: 96px; accent-color: #f59e0b;" />
+          </label>
+        </div>
+        <div id="mic-error" class="error-box" hidden>
+          <span id="mic-error-text"></span>
+          <button id="btn-grant-mic" class="btn btn-primary" type="button">Allow Microphone in Tab</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title-row">
+          <span class="card-title">8-Pad Acoustic Kit</span>
+          <span class="card-title" style="font-weight: 600;">Click or Keys</span>
+        </div>
+        <div id="pad-grid" class="pad-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title-row">
+          <span class="card-title">Metronome</span>
+          <div class="beat-dots">
+            <span class="beat-dot"></span>
+            <span class="beat-dot"></span>
+            <span class="beat-dot"></span>
+            <span class="beat-dot"></span>
+          </div>
+        </div>
+        <div class="metro-row">
+          <div class="bpm-display">
+            <span id="bpm-value" class="bpm-value">100</span>
+            <span class="bpm-unit">BPM</span>
+          </div>
+          <div style="display: flex; gap: 5px;">
+            <button id="btn-bpm-down" class="btn" type="button">-5</button>
+            <button id="btn-bpm-up" class="btn" type="button">+5</button>
+            <button id="btn-metro-toggle" class="btn btn-primary" type="button">Start</button>
+          </div>
+        </div>
+        <div class="metro-controls">
+          <input id="bpm-slider" class="metro-slider" type="range" min="40" max="220" value="100" />
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title-row">
+          <span class="card-title">Transcript History <span id="tx-count" style="color: #f59e0b; margin-left: 4px;">0 logged</span></span>
+          <div style="display: flex; gap: 4px;">
+            <button id="btn-tx-copy" class="icon-btn" type="button">Copy</button>
+            <button id="btn-tx-clear" class="icon-btn" type="button">Clear</button>
+          </div>
+        </div>
+        <div id="tx-list" class="transcript-list"></div>
+      </section>
+
+      <footer class="footer">
+        <span>Stays open beside YouTube & lessons</span>
+        <a id="btn-open-studio" class="studio-link" href="#">Full Studio ↗</a>
+      </footer>
+    </main>
+
+    <script src="audio-engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
